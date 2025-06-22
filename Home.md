@@ -1,6 +1,6 @@
 Welcome to the boneDynamicsNode wiki!
 
-- [Installation](../installation)
+- [Installation](./installation)
 - Quick Start!
 - Basic Usage
 - Parameters & Attributes

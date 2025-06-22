@@ -1,0 +1,112 @@
+## Basic
+
+### Enable
+
+When this checkbox is disabled, all calculations are bypassed and the output Rotate values will always be [0,0,0].  
+
+### Time
+
+Connect the `Output Time` from the existing `time1` node in the scene. This is used in comparison with **Reset Time** to determine when to reset the pose.  
+
+```python
+# Select the time1 node in the scene
+from maya import cmds
+cmds.select('time1')
+```
+
+### Reset Time
+
+When the current frame (= **Time**) is before this value, the simulation will not execute and will reset to the initial pose. This effectively sets the simulation start frame. The initial pose will only reflect the **Rotation Offset** (see [Advanced Features](./Advanced-Features) for details).  
+
+### FPS
+
+Set the same value as the scene's FPS. This is used internally to calculate $\Delta t$, which is multiplied by velocity and force values.  
+
+However, since this is not performing accurate physics calculations, using a different value from the scene settings will not cause major issues. Additionally, as shown in the image below, the results from `30 / 30` and `60 / 60` will not be identical.  
+
+![fps_settings](https://github.com/user-attachments/assets/2a293be4-8dc2-49c8-a340-654b72ceb8fa)
+
+## Dynamics Parameters
+
+These attributes are related to pseudo-physics simulation. While there are multiple parameters, **Damping** and **Elasticity** + **Gravity Multiply** are the most important.  
+
+### Damping
+
+Reduces velocity. This value determines how much to suppress the current "velocity" obtained from the previous state (previous frame during playback). Range is 0-1. Setting it to 0 preserves the velocity as-is, while 1 completely eliminates velocity.  
+
+"Gravity" and "elastic force" cannot be completely suppressed, so as long as other forces are applied, it will not stop completely even if it is set to 1.  
+
+> $v'= v \cdot (1.0 - Damping)$  
+
+![damping](https://github.com/user-attachments/assets/5ebee4c8-301d-4611-952b-c2a259311eca)
+
+### Elasticity
+
+This is the "force that tries to return to the original pose". Range is 0-∞. When this value is 0, it will not return to the original pose.  
+
+If gravity is also enabled, need to set a larger Elasticity value to prevent gravity from overpowering it. Conversely, reducing gravity can also be effective. Be careful not to set the value too high as it may cause erratic behavior.  
+
+> $F_{elastic} = ((x^0 - x) \cdot Elasticity) / Mass$  
+
+![elasticity](https://github.com/user-attachments/assets/6535a44d-4554-47f6-9da5-b274df69da64)
+
+#### Elastic Force Function _(*Experimental)_
+
+The type of elastic force calculation.  
+
+- `Linear`: Normal linear elastic force.  
+- `Quadratic`: The elastic force increases quadratically when moved away from the original posture.  
+- `Cubic`: The elastic force increases **even more** (cubically) when moved away from the original posture.  
+
+### Stiffness
+
+This represents "resistance to movement". It scales the movement amount at each step by this value. Unlike Damping, this suppresses all influences including "gravity" and "elastic force". Range is 0-1. At 0 there is no effect, and at 1 all movement is completely canceled.  
+
+> $x^t= x^t + (x^{t-1} - x^t) \cdot Stiffness$  
+
+![stiffness](https://github.com/user-attachments/assets/73e482bb-97b7-4206-a603-c99506359cfc)
+
+The following shows a comparison with Damping. Since the resulting effects appear similar to Damping, recommend adjusting Damping first.  
+
+![damping_vs_stiffness](https://github.com/user-attachments/assets/3144b84e-0d02-4467-b5c3-7bafe32786dc)
+
+### Mass
+
+Affects "force" calculations. Larger mass require greater force to move, so increasing Mass increases resistance to Elasticity and Additional Force. Range is 0.001 - ∞. If Mass is too small, force effects are maximized and may cause erratic behavior. Normally, there is no need to change from the default value of 1.  
+
+![mass](https://github.com/user-attachments/assets/421bf6d7-2778-4746-bc1e-1be8de7f486a)
+
+### Gravity
+
+Assuming Y-up coordinate system with centimeter units, Gravity defaults to -980[cm] on the Y-axis. **Gravity Multiply** is multiplied by Gravity in the calculation, so it can be used to control the influence of gravity. Gravity is not affected by mass.  
+
+> $F_{gravity} = Gravity \cdot GravityMultiply$  
+
+![gravity](https://github.com/user-attachments/assets/0e24eee6-b60a-4a7a-98d4-d6a727ed4f6e)
+
+When enabling Gravity, adjust Elasticity accordingly as a counteracting force.  
+
+![gravity_and_elasticity](https://github.com/user-attachments/assets/233ee6ac-a8ac-4ff3-99a9-161446e1094d)
+
+### Additional Force
+
+This allows arbitrary external forces to be applied, such as wind. You can specify any vector. Unlike gravity, this is affected by mass. **Additional Force Scale** is the scaling value for the vector.  
+
+> $F_{add} = (AdditionalForce \cdot AdditionalForceScale) / Mass$  
+
+### Turbulence
+
+Adds a randomly changing directional vector to external forces. Enabling **Enable Turbulence** adds a vector that changes direction randomly to the external force. The change accumulates starting from the Reset Time. Nodes with the same **Turbulence Seed** and **Reset Time** will generate identical turbulence vectors.  
+
+**Turbulence Vector Change Scale** controls the rate of change in the turbulence force vector. **Turbulence Vector Change Max** sets the maximum change in the turbulence force vector.  
+
+> $ChangeVec^t = ChangeVec^{t-1} + Random(-Scale, Scale)$  
+> $[-Max < ChangeVec < Max]$  
+> $TurbulenceVector^t = TurbulenceVector^{t-1} + ChangeVec$  
+> $F_{turbulence} = (TurbulenceVector^t \cdot Strength) / Mass$  
+
+💡Turbulent wind effects can be achieved by combining **Additional Force** and **Turbulence**.
+
+![turbulence_wind](https://github.com/user-attachments/assets/b32098bf-b734-47e7-bb91-8991881b401a)
+
+![turbulence_wind_settings](https://github.com/user-attachments/assets/c7e80d28-9ae2-41f8-a73f-259a076e891d)

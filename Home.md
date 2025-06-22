@@ -1,8 +1,8 @@
 Welcome to the boneDynamicsNode wiki!
 
-- [Installation](./installation)
-- Quick Start!
-- Basic Usage
+- [Installation](./Installation)
+- [Quick Start](./Quick-Start)
+- [Basic Usage](./Basic-Usage)
 - Parameters & Attributes
 - Collision Guide
 - Advanced Usage

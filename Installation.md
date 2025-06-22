@@ -2,7 +2,7 @@
 
 ## Using Pre-built Plug-ins
 
-1. Download the appropriate `boneDynamicsNode.mll` for your Maya version from the the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).
+1. Download the appropriate `boneDynamicsNode.mll` for your Maya version from the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).
 2. Copy `boneDynamicsNode.mll` to:
    ```
    C:\Users\<USERNAME>\Documents\maya\<MAYAVERSION>\plug-ins
@@ -23,8 +23,8 @@ C:\Users\<USERNAME>\Documents\maya\<MAYAVERSION>\scripts
 For example, Maya 2024 in Windows:  
 1. Install Visual Studio 2022
 2. Install CMake 3.22.1 or higher
-3. Donwload SDKs from [Maya API | Autodesk Platform Services (APS)](https://aps.autodesk.com/developer/overview/maya)
-4. Set `devkitBase` path in the `DEVKIT_LOCATION` environment variable.  
+3. Download SDKs from [Maya API | Autodesk Platform Services (APS)](https://aps.autodesk.com/developer/overview/maya)
+4. Set the `devkitBase` path in the `DEVKIT_LOCATION` environment variable.
 5. Generate a project with the following command:
 ```
 cd src

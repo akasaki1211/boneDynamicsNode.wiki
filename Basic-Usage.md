@@ -10,7 +10,7 @@
 - `Reset Time` : Dynamics are disabled when the current frame is equal to or less than this value. This is the start frame of the simulation.  
 - `Fps` : Used to calculate delta time. Enter a value equal to the FPS of the scene. Default is 30.
 
-For detailed dynamics settings, refer to [Parameters & Attributes](./parameters-attributes).
+For detailed dynamics settings, refer to [Dynamics Parameters](./Dynamics-Parameters).
 
 ## Required Settings
 

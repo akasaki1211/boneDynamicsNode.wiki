@@ -2,11 +2,11 @@
 
 You can specify the maximum angle by which a joint can rotate from its initial pose (including any Rotation Offset). `Enable Angle Limit` and set the desired angle (range: 0°–360°). The restriction forms a cone-shaped region.  
 
-![angle_limit](https://github.com/user-attachments/assets/59d1a82c-c118-4a71-9c8e-5b249b3dfd37)
+![angle_limit](https://github.com/user-attachments/assets/59d1a82c-c118-4a71-9c8e-5b249b3dfd37)  
 
 Angle limitation takes precedence over collision. As a result, depending on the pose, joints may penetrate colliders.  
 
-![penetrated_in_colliders](https://github.com/user-attachments/assets/52620f6e-cf08-44a7-9747-e3fde0cead27)
+![penetrated_in_colliders](https://github.com/user-attachments/assets/52620f6e-cf08-44a7-9747-e3fde0cead27)  
 
 > **Visualizing the Angle Limit**  
 > To visualize the angle limit, place an `implicitCone` node and a `transform` node at the same location as the joint, and connect their attributes as shown below:  
@@ -24,8 +24,8 @@ To have dynamics follow a target pose, duplicate the joint chain used for simula
 
 The target chain can be keyframed. For example, this allows "the simulation to start from pose A, transition through pose B, and settle at pose C".  
 
-![rotation_offset_connections](https://github.com/user-attachments/assets/161588af-bd41-4f31-a29b-3bfe80ed3c95)
-![rotation_offset](https://github.com/user-attachments/assets/28509cdb-fc28-4b9b-94ff-5d65edaa77dd)
+![rotation_offset_connections](https://github.com/user-attachments/assets/161588af-bd41-4f31-a29b-3bfe80ed3c95)  
+![rotation_offset](https://github.com/user-attachments/assets/28509cdb-fc28-4b9b-94ff-5d65edaa77dd)  
 
 ## Canceling Transform
 
@@ -36,8 +36,8 @@ At each simulation step, the difference in this matrix is applied before physics
 > $o = p \cdot PrevOffsetMatrix^{-1} \cdot OffsetMatrix$  
 > $p = lerp(p, o, weight)$  
 
-![offset_matrix_connections](https://github.com/user-attachments/assets/665d5f65-06ec-4df1-98c9-d34b0818af1c)
-![offset_matrix](https://github.com/user-attachments/assets/7b902030-e210-484f-abc9-dfc65c57c102)
+![offset_matrix_connections](https://github.com/user-attachments/assets/665d5f65-06ec-4df1-98c9-d34b0818af1c)  
+![offset_matrix](https://github.com/user-attachments/assets/7b902030-e210-484f-abc9-dfc65c57c102)  
 
 > 💡For example, if a character moves at high speed, dynamic objects may be pulled back strongly (lagging behind). By connecting the character root to the Offset Matrix, you can cancel out this high-speed movement.
 
@@ -52,27 +52,27 @@ By connecting the following three scale-related attributes, scaling can be suppo
 Non-uniform scaling is not recommended, as it may produce unexpected results.  
 The end joint receives the inverse scale from its parent, and "Segment Scale Compensate" must be enabled. This is usually satisfied if the joint was created using standard procedures.  
 
-![scale_connections](https://github.com/user-attachments/assets/2bb6a5ba-9471-45ec-a575-badac5a491f9)
-![scale](https://github.com/user-attachments/assets/9d863ca2-c6f4-43f8-ad62-f86a217cab6c)
+![scale_connections](https://github.com/user-attachments/assets/2bb6a5ba-9471-45ec-a575-badac5a491f9)  
+![scale](https://github.com/user-attachments/assets/9d863ca2-c6f4-43f8-ad62-f86a217cab6c)  
 
 > **Note**  
 > If the target pose is controlled using a duplicate joint, it is convenient to connect the scale from the duplicate joint as well.  
-> ![scale_from_target](https://github.com/user-attachments/assets/5454789c-83f4-4830-9510-3767eb2f01e8)
+> ![scale_from_target](https://github.com/user-attachments/assets/5454789c-83f4-4830-9510-3767eb2f01e8)  
 
 Even if these three scale attributes are not connected, the entire joint chain can still be scaled from a higher-level parent. However, non-uniform scaling is still not recommended in this case.  
 
-![scale_parent](https://github.com/user-attachments/assets/97e47907-725e-475a-939e-0ead5e2efdc7)
+![scale_parent](https://github.com/user-attachments/assets/97e47907-725e-475a-939e-0ead5e2efdc7)  
 
 ## Branching
 
 A single boneDynamicsNode is designed to handle **"one section"** of dynamics. By connecting multiple sections in sequence, branching structures can be supported without issue.
 
-![branching](https://github.com/user-attachments/assets/eaca0292-36ad-4435-b95c-e8d7eb1ae710)
+![branching](https://github.com/user-attachments/assets/eaca0292-36ad-4435-b95c-e8d7eb1ae710)  
 
 However, if a joint has multiple children with different positions, it will have area (or volume) and will no longer be stick-shaped, making collision detection less reliable.
 
-![branching_skeleton](https://github.com/user-attachments/assets/180a3733-a863-43d8-8b5f-73d09a89e660)
-![branching_skeleton_no_col](https://github.com/user-attachments/assets/2d3ac703-1e45-46e2-ad23-d5e7a450dc11)
+![branching_skeleton](https://github.com/user-attachments/assets/180a3733-a863-43d8-8b5f-73d09a89e660)  
+![branching_skeleton_no_col](https://github.com/user-attachments/assets/2d3ac703-1e45-46e2-ad23-d5e7a450dc11)  
 
 ## Sample Script: `advanced_usage.py`
 

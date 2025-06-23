@@ -6,7 +6,7 @@ Welcome to the boneDynamicsNode wiki!
 - [Quick Start](./Quick-Start)
 - [Basic Usage](./Basic-Usage)
 - [Dynamics Parameters](./Dynamics-Parameters)
-- Collision Guide
+- [Collision Guide](./Collision-Guide)
 - Advanced Features
 - FAQ & Troubleshooting
 

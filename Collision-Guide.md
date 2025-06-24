@@ -61,7 +61,7 @@ However, using this is not mandatory. For primitive collisions, only simple nume
 
 ![infinite_plane](https://github.com/user-attachments/assets/2c96a8ec-1863-4308-a204-bc82dad93bf0)  
 
-## Mesh Collision _(Experimental)_
+## Mesh Collision _(*Experimental)_
 
 ![mesh_collision](https://github.com/user-attachments/assets/b7294ca7-1505-4033-a018-96ec6b3503de)  
 

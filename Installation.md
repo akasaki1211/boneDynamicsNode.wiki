@@ -1,5 +1,7 @@
 **boneDynamicsNode** can be installed quickly using pre-built binaries, or you can build it from source if needed.
 
+---
+
 ## Using Pre-built Plug-ins
 
 1. Download the appropriate `boneDynamicsNode.mll` for your Maya version from the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).
@@ -34,3 +36,29 @@ cmake . -Bbuild_2024 -G "Visual Studio 17 2022" -A x64
 ```
 cmake --build build_2024
 ```
+
+## File / Folder Structure
+
+```
+./
+│  README.md
+│  LICENSE
+├─src
+├─plug-ins
+├─scripts
+└─sample_scripts
+```
+
+- `src/`  
+  Contains the source code for the Maya node, implemented in C++. The build system is based on CMake and is used to generate the plugin (`.mll`).
+
+- `plug-ins/`  
+  Stores pre-built plugin files (`.mll`) for each supported version of Maya.
+
+- `scripts/`  
+  Includes auxiliary scripts such as custom templates for the Maya Attribute Editor.  
+  Example: `AEboneDynamicsNodeTemplate.mel`
+
+- `sample_scripts/`  
+  Provides example Python scripts for automating node connections.  
+  Examples: `basic_usage.py`, `advanced_usage.py`

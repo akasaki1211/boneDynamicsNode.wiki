@@ -1,0 +1,39 @@
+## v0.4.1 (2025‑04‑11)
+- Features
+    - Supported Maya 2026
+
+## v0.4.0 (2024‑10‑08)
+- Features
+  - Additional Force: Added a parameter for additional external force. It allows arbitrary external forces like wind to be applied. Unlike gravity, it is affected by mass.  
+  - Turbulence Force: Added a vector that changes direction randomly to the external force.  
+  - Elastic Force Function (*Experimental): Added selection of formula to apply elasticity to force.  
+  - Offset Matrix Weight: Added a weight parameter to the `Offset Matrix`. It is disabled at 0.0 and fully enabled at 1.0.  
+- Others
+  - AETemplate: The layout of the Attribute Editor is organized.  
+  - Sample Scripts (`advanced_usage.py`): It is now possible to specify a node that connects to the additional force. Specify the node name and the initial vector as arguments.  
+
+## v0.3.0 (2024‑07‑29)
+- Features
+  - Mesh Collision (*Experimental): Any mesh can be used for collisions.  
+- Others
+  - Refactoring: Simplified angle limit calculations.  
+  - Sample Scripts (`advanced_usage.py`): Supports mesh collision.  
+
+## v0.2.1 (2024‑04‑10)
+- Fix
+  - Fixed an error where sparse collider arrays were not iterated correctly.  
+  - Fixed index count error of infinitePlaneCollider in `advanced_usage.py`.  
+
+## v0.2.0 (2024‑03‑30)
+- Features
+  - Supported Maya 2025  
+  - Angle Limitation  
+- Fix
+  - Fixed an issue where computations were not being performed when connected to the Output Rotate’s child plug.  
+  - Fixed the Offset Matrix to ensure it is properly reset at Reset Time.  
+  - Corrected the Rotation Offset to reflect at Reset Time.  
+  - To achieve better results, corrected the order of calculation of collision and distance constraints.  
+
+## v0.1.0 (2024‑03‑27)
+- New Release
+- Supported Maya 2022–2024

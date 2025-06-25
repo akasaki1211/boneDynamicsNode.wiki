@@ -16,7 +16,7 @@ cmds.select('time1')
 
 ### Reset Time
 
-When the current frame (= **Time**) is before this value, the simulation will not execute and will reset to the initial pose. This effectively sets the simulation start frame. The initial pose will only reflect the **Rotation Offset** (see [Advanced Features](./Advanced-Features) for details).  
+When the current frame (=**Time**) is before this value, the simulation will not execute and will reset to the initial pose. This effectively sets the simulation start frame. The initial pose will only reflect the **Rotation Offset** (see [Advanced Features](./Advanced-Features) for details).  
 
 ### FPS
 
@@ -28,13 +28,13 @@ However, since this is not performing accurate physics calculations, using a dif
 
 ## Dynamics Parameters
 
-These attributes are related to pseudo-physics simulation. While there are multiple parameters, **Damping** and **Elasticity** + **Gravity Multiply** are the most important.  
+These attributes are related to pseudo-physics simulation. While there are multiple parameters, **Damping** and **Elasticity** (+ **Gravity Multiply**) are the most important.  
 
 ### Damping
 
-Reduces velocity. This value determines how much to suppress the current "velocity" obtained from the previous state (previous frame during playback). Range is 0-1. Setting it to 0 preserves the velocity as-is, while 1 completely eliminates velocity.  
+Reduces velocity. This value determines how much to suppress the current "velocity" obtained from the previous state (previous frame during playback). Range is 0 - 1. Setting it to 0 preserves the velocity as-is, while 1 completely eliminates velocity.  
 
-"Gravity" and "elastic force" cannot be completely suppressed, so as long as other forces are applied, it will not stop completely even if it is set to 1.  
+"Gravity" and "Elastic Force" cannot be completely suppressed, so as long as other forces are applied, it will not stop completely even if it is set to 1.  
 
 > $v'= v \cdot (1.0 - Damping)$  
 
@@ -42,7 +42,7 @@ Reduces velocity. This value determines how much to suppress the current "veloci
 
 ### Elasticity
 
-This is the "force that tries to return to the original pose". Range is 0-∞. When this value is 0, it will not return to the original pose.  
+This is the "force that return to the original pose". Range is 0 - ∞. When this value is 0, it will not return to the original pose.  
 
 If gravity is also enabled, need to set a larger Elasticity value to prevent gravity from overpowering it. Conversely, reducing gravity can also be effective. Be careful not to set the value too high as it may cause erratic behavior.  
 
@@ -60,7 +60,7 @@ The type of elastic force calculation.
 
 ### Stiffness
 
-This represents "resistance to movement". It scales the movement amount at each step by this value. Unlike Damping, this suppresses all influences including "gravity" and "elastic force". Range is 0-1. At 0 there is no effect, and at 1 all movement is completely canceled.  
+This represents "resistance to movement". It scales the movement amount at each step by this value. Unlike Damping, this suppresses all influences including "Gravity" and "Elastic force". Range is 0 - 1. At 0 there is no effect, and at 1 all movement is completely canceled.  
 
 > $x^t= x^t + (x^{t-1} - x^t) \cdot Stiffness$  
 
@@ -78,7 +78,7 @@ Affects "force" calculations. Larger mass require greater force to move, so incr
 
 ### Gravity
 
-Assuming Y-up coordinate system with centimeter units, Gravity defaults to -980[cm] on the Y-axis. **Gravity Multiply** is multiplied by Gravity in the calculation, so it can be used to control the influence of gravity. Gravity is not affected by mass.  
+Assuming Y-up coordinate system with centimeter units, Gravity defaults to -980[cm] on the Y-axis. **Gravity Multiply** is multiplied by Gravity in the calculation, so it can be used to control the influence of gravity. Gravity is not affected by Mass.  
 
 > $F_{gravity} = Gravity \cdot GravityMultiply$  
 
@@ -105,8 +105,12 @@ Adds a randomly changing directional vector to external forces. Enabling **Enabl
 > $TurbulenceVector^t = TurbulenceVector^{t-1} + ChangeVec$  
 > $F_{turbulence} = (TurbulenceVector^t \cdot Strength) / Mass$  
 
-💡Turbulent wind effects can be achieved by combining **Additional Force** and **Turbulence**.
+💡Turbulent wind effects can be achieved by combining **Additional Force** and **Turbulence**.  
 
-![turbulence_wind](https://github.com/user-attachments/assets/b32098bf-b734-47e7-bb91-8991881b401a)
+![turbulence_wind](https://github.com/user-attachments/assets/b32098bf-b734-47e7-bb91-8991881b401a)  
 
-![turbulence_wind_settings](https://github.com/user-attachments/assets/c7e80d28-9ae2-41f8-a73f-259a076e891d)
+![turbulence_wind_settings](https://github.com/user-attachments/assets/c7e80d28-9ae2-41f8-a73f-259a076e891d)  
+
+---
+
+For collisions, see [Collision Guide](./Collision-Guide), and for other features, see [Advanced Features](./Advanced-Features).

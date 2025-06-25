@@ -11,6 +11,8 @@
    ```
 3. In Maya, open the Plug-in Manager and load `boneDynamicsNode.mll`.
 
+Once the installation is complete, proceed to [Quick Start](./Quick-Start)!
+
 ### Optional: Attribute Editor Template
 
 For a custom Attribute Editor layout, copy `AEboneDynamicsNodeTemplate.mel` to:

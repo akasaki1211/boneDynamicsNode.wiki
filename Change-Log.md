@@ -1,3 +1,7 @@
+This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
+
+---
+
 ## v0.4.1 (2025‑04‑11)
 - Features
     - Supported Maya 2026

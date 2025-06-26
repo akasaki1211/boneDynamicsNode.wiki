@@ -8,7 +8,6 @@ Welcome to the boneDynamicsNode wiki!
 - [Dynamics Parameters](./Dynamics-Parameters)
 - [Collision Guide](./Collision-Guide)
 - [Advanced Features](./Advanced-Features)
-- Practical Examples
+- [Practical Examples](./Practical-Examples)
 - [FAQ & Troubleshooting](./FAQ-&-Troubleshooting)
 - [Change Log](./Change-Log)
-- Related Tools

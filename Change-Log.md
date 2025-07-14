@@ -1,6 +1,9 @@
 This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
 
 ---
+## v0.4.2 (2025-07-14)
+- Fix
+    - Force disable cached playback
 
 ## v0.4.1 (2025‑04‑11)
 - Features

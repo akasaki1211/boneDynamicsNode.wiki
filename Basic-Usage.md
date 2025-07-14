@@ -15,8 +15,9 @@ For detailed dynamics settings, refer to [Dynamics Parameters](./Dynamics-Parame
 ## Required Settings
 
 Check the following settings to ensure correct results:  
-- **Disable** "Cached Playback".
 - Set "Playback Speed" to **Play Every Frame**.
+- **Disable** "Cached Playback".
+> **Note:** Starting from version 0.4.2, "Cached Playback" is automatically disabled by the node.  
 
 ## Joint Requirements
 There are several requirements for joint states. If you create joints with Create Joints and set Orient Joint, these requirements should normally be met.

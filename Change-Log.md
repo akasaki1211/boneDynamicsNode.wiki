@@ -4,7 +4,7 @@ This page summarizes the updates listed on the [Releases page](https://github.co
 
 ## v0.4.3 (2025-07-16)
 - Fix
-    - Fixed an issue where Cached Playback was unconditionally disabled whenever a boneDynamicsNode existed in the scene. Cached Playback is now disabled only when required, based on the enable attribute.  
+    - Fixed an issue where Cached Playback was unconditionally disabled whenever a boneDynamicsNode existed in the scene. Cached Playback is now disabled only when required, based on the `enable` attribute.  
 
 ## v0.4.2 (2025-07-14)
 - Fix

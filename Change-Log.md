@@ -1,6 +1,11 @@
 This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
 
 ---
+
+## v0.4.3 (2025-07-16)
+- Fix
+    - Fixed an issue where Cached Playback was unconditionally disabled whenever a boneDynamicsNode existed in the scene.
+
 ## v0.4.2 (2025-07-14)
 - Fix
     - Force disable cached playback

@@ -1,6 +1,13 @@
 This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
 
 ---
+## v0.4.5 (2026-06-22)
+- Fix
+    - Fixed Linux build errors and warnings.
+
+## v0.4.4 (2026-04-03)
+- Features
+    - Supported Maya 2027
 
 ## v0.4.3 (2025-07-16)
 - Fix

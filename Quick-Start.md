@@ -1,26 +1,25 @@
-In the Node Editor, press the Tab key and create a `boneDynamicsNode`.  
-Connect two joints in a parent-child relationship, one boneDynamicsNode, and one time1 node as follows. This is the minimum setup required for the node to function:
+Pass two parent-child joints to `bdn.create_dynamics_node` to create and connect one `boneDynamicsNode` as shown below.
 
-- time1's Output Time → `Time`
-- Parent joint's Translate → `Bone Translate`
-- Parent joint's Joint Orient → `Bone Joint Orient`
-- Parent joint's Parent Matrix[0] → `Bone Parent Matrix`
-- Parent joint's Parent Inverse Matrix[0] → `Bone Parent Inverse Matrix`
-- Child joint's Translate → `End Translate`
-- `Output Rotate` → Parent joint's Rotate
+```python
+import bdn
+bdn.create_dynamics_node('joint1', 'joint2')
+```
 
-> **Note**  
-> * The `time1` node already exists in the scene. Do not create a new one.
-> * For attributes with constant values (such as `Bone Joint Orient`, `End Translate`, etc.), you can disconnect them after making the initial connection.
+This is the minimum setup required for the node to function.
 
 ![minimum_required](https://github.com/user-attachments/assets/ba4b181a-befc-4d61-b4eb-fd6f35150d3a)
 
+> **Note**
+> - Working units are assumed to be `centimeter` and `degrees`.
+> - The `time1` node already exists in the scene. Do not create a new one.
+> - For attributes with constant values (such as `Bone Joint Orient`, `End Translate`, etc.), you can disconnect them after making the initial connection.
+
 Move the time slider to frame 1 or later, then test by moving the root joint.
 
-> **Note**  
-> Disable "Cached Playback" and set "Playback speed" to **Play every frame**.
-
 ![quick_start](https://github.com/user-attachments/assets/a7805c08-a5b7-487c-ad22-c4baa504c943)
+
+> **Note**  
+> - Disable "Cached Playback" and set "Playback speed" to **Play every frame**.
 
 ---
 

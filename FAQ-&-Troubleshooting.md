@@ -5,11 +5,15 @@ Frequently Asked Questions and Troubleshooting
 ## 🔧 Installation
 
 ### Q. Is it necessary to install the plug-in when running a rig created with boneDynamicsNode?  
-**A.** Yes. When working with Maya scenes that utilize boneDynamicsNode, the user must have boneDynamicsNode.mll installed and available to load.  
+**A.** Yes. When working with Maya scenes that use boneDynamicsNode, the user must have `boneDynamicsNode.mll` installed and available to load.
 
-### Q. Is AEboneDynamicsNodeTemplate.mel required?  
-**A.** No. This file is only for customizing the appearance of the Attribute Editor. It does not affect the operation of boneDynamicsNode itself.  
+If you use the `bdn` helper package for setup, also install the repository `scripts` folder. The helper package can load `boneDynamicsNode.mll` automatically when needed, but the plug-in file itself still must be installed.
 
+### Q. Is the `bdn` Python helper package required when evaluating animation?
+**A.** No. The `bdn` package is used for setup and scripted workflows. Animation evaluation only requires the Maya plug-in and the nodes in the scene.
+
+### Q. Is AEboneDynamicsNodeTemplate.mel required?
+**A.** No. This file customizes the Attribute Editor layout. It does not affect the operation of boneDynamicsNode itself.
 
 ## ▶️ Basic Operation
 
@@ -40,10 +44,14 @@ For example, for a joint chain consisting of **30 joints**, try the following va
 ## 💥 Collision
 
 ### Q. Is it possible to add or remove colliders after initial setup?  
-**A.** Yes. The attribute for connecting colliders is an array. Colliders can be added or removed by modifying the elements of this array.  
+**A.** Yes. The attributes for connecting colliders are arrays. Colliders can be added or removed by modifying these array elements, or by using `bdn.connect_colliders()` and `bdn.disconnect_colliders()` in scripted workflows.
 
 ### Q. Can collision detection be set as a capsule from start joint to end joint, rather than just using the end joint's radius?  
-**A.** No. Currently, it is not possible to set up collision detection as a capsule from the start joint to the end joint.  
+**A.** Yes. Enable `boneAsCapsule` to detect the bone section as a capsule. `rootRadius` controls the radius near the start joint, and `radius` controls the radius near the end joint.
+
+### Q. Is expcol required for primitive colliders?
+**A.** No. Primitive colliders can be created with the dedicated collider nodes included in boneDynamicsNode: `sphereColliderNode`, `capsuleColliderNode`, and `infinitePlaneColliderNode`. The `bdn` helper package provides `bdn.create_sphere_collider()`, `bdn.create_capsule_collider()`, and `bdn.create_infinite_plane_collider()`.
+expcol colliders are still supported as compatible inputs, but they are no longer required.
 
 ## 🔥 Baking
 

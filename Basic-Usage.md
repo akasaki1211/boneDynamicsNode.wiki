@@ -1,6 +1,6 @@
-**boneDynamicsNode** allows dynamics settings for one section (2 joints) per node. When applying to a joint chain with multiple joints, multiple boneDynamicsNodes are required.
+**boneDynamicsNode** allows dynamics settings for one section (2 joints) per node. When applying dynamics to a joint chain with multiple joints, create one boneDynamicsNode for each adjacent joint pair.
 
-[basic_usage.py](https://github.com/akasaki1211/boneDynamicsNode/blob/main/sample_scripts/basic_usage.py) is a script that applies `boneDynamicsNode` to any joint chain. Select the joint chain from root to tip in order and execute the script.
+[basic_usage.py](https://github.com/akasaki1211/boneDynamicsNode/blob/main/sample_scripts/basic_usage.py) applies `boneDynamicsNode` to a selected joint chain. Select the joints from root to tip in order, then run the script. It loops over each adjacent pair in the selection and calls `bdn.create_dynamics_node(bone, end)` for each section.
 
 ![basic_usage](https://github.com/user-attachments/assets/4122cb40-ec61-4188-acdb-e7f782afad6f)
 
@@ -8,7 +8,7 @@
 
 - `Enable` : Disables all calculations when turned off.  
 - `Reset Time` : Dynamics are disabled when the current frame is equal to or less than this value. This is the start frame of the simulation.  
-- `Fps` : Used to calculate delta time. Enter a value equal to the FPS of the scene. Default is 30.
+- `Fps` : Used to calculate delta time. Enter a value equal to the FPS of the scene. When using `bdn.create_dynamics_node()`, if `fps` is not specified, it is retrieved from the current scene's time units and set.
 
 For detailed dynamics settings, refer to [Dynamics Parameters](./Dynamics-Parameters).
 

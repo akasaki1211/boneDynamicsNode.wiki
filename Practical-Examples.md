@@ -4,6 +4,8 @@ This section provides practical examples of integrating **boneDynamicsNode** int
 
 ## Example: Direct Integration into an FK Rig
 
+> ⚠️Caution: The video and attached scripts on this section were created with **boneDynamicsNode v0.2.0**. Some steps, node setup code, and scripts not reflect the latest version.
+
 The following video demonstrates how to incorporate boneDynamicsNode into an existing FK rig. The process includes baking the simulation results onto FK controllers, enabling direct editing of keyframes after simulation.
 
 [![boneDynamicsNode Demo - Example of Integration into FK Rig](https://img.youtube.com/vi/O5cpcMI_Jz0/hqdefault.jpg)](https://www.youtube.com/watch?v=O5cpcMI_Jz0)

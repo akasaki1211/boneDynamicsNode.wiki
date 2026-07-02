@@ -8,6 +8,7 @@ Welcome to the boneDynamicsNode wiki!
 - [Quick Start](./Quick-Start)
 - [Basic Usage](./Basic-Usage)
 - [Dynamics Parameters](./Dynamics-Parameters)
+- [Visualizer](./Visualizer)
 - [Collision Guide](./Collision-Guide)
 - [Advanced Features](./Advanced-Features)
 - [Practical Examples](./Practical-Examples)

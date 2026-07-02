@@ -2,7 +2,23 @@
 
 [basic_usage.py](https://github.com/akasaki1211/boneDynamicsNode/blob/main/sample_scripts/basic_usage.py) applies `boneDynamicsNode` to a selected joint chain. Select the joints from root to tip in order, then run the script. It loops over each adjacent pair in the selection and calls `bdn.create_dynamics_node(bone, end)` for each section.
 
+```python
+from maya import cmds
+import bdn
+
+# Select in order from root to tip of the joint-chain
+joints = cmds.ls(sl=True)
+
+# Create a dynamics node for each bone section in the selected joint-chain.
+# bdn.create_dynamics_node returns the created node.
+bd_nodes = []
+for bone, end in zip(joints[:-1], joints[1:]):
+    bd_node = bdn.create_dynamics_node(bone, end)
+    bd_nodes.append(bd_node)
+```
+
 ![basic_usage](https://github.com/user-attachments/assets/4122cb40-ec61-4188-acdb-e7f782afad6f)
+
 
 ## Initial Parameters to Check
 

@@ -1,65 +1,165 @@
 ## Collision Overview
 
-![collisions](https://github.com/user-attachments/assets/ad2a70ba-d053-491e-be94-e8a43a345d57)
+![collision_overview](https://github.com/user-attachments/assets/f830c749-143d-4c52-8283-c3a22a3f527e)
 
-Five types of colliders are supported: **Sphere, Capsule, Infinite Plane, Mesh, and Ground**.  
-Collision detection is performed using a sphere centered at the end joint. The radius of the end joint is specified by the **Radius** attribute.  
+Five types of colliders are supported: **Sphere, Capsule, Infinite Plane, Mesh, and Ground**.
 
-- `Radius`: The radius of the end joint.  
-- `Iterations`: Increasing this value improves collision accuracy. A recommended value is 3 to 5. Setting this to 0 disables collision.  
+The simulated bone section can collide in two ways:
 
-![radius](https://github.com/user-attachments/assets/a4d7a904-b30a-407b-a25f-840060304037)
+|Type|Description|Image|
+|---|---|---|
+|**End sphere**|The default collision shape is a sphere centered at the end joint. Its radius is specified by the `Radius` attribute.|![end_sphere_collision](https://github.com/user-attachments/assets/5e8d0376-1900-4f41-a216-c857cf127f1b)|
+|**Bone-as-capsule** _(*Experimental)_|Enable `boneAsCapsule` to use a capsule from the start joint to the end joint.<br>`rootRadius` controls the radius of the start joint, and `Radius` controls the radius of the end joint.<br>_⚠️This option supports only Sphere Colliders and Capsule Colliders._|![bone_as_capsule_collision](https://github.com/user-attachments/assets/16771a7e-5fe1-459e-8702-88ad834984ed)|
 
-> **Note**  
-> If the Radius or collider is too small relative to the bone length, collisions may be missed and objects may pass through the bones.  
-> ![pass_through](https://github.com/user-attachments/assets/c1a980fd-56f8-4c14-ba23-8b7435dc92be)
+If the Radius or collider is too small relative to the bone length, collisions may be missed and objects may pass through the bones. **"Bone-as-Capsule" option addresses this issue.**
 
-Collider connections are managed as a list, allowing multiple colliders to be used simultaneously. Ground Collision does not require any connections.  
+![bone_as_capsule](https://github.com/user-attachments/assets/a49cabb2-dc48-441f-adf5-e238a421efbf)
 
-![collider_connections](https://github.com/user-attachments/assets/dcfdd47a-51fc-4a82-b348-5d6f3a32447c)  
-![collider_connection_array](https://github.com/user-attachments/assets/f21f883a-162a-4fc5-bd0d-09b2786643e7)  
+## Visualizing Collision Shapes
 
+Use `boneDynamicsVisualizer` to check collision shapes in the viewport.
 
-> **Visualizing the Radius**  
-> To visualize the radius, parent a nurbsSphere or implicitSphere to the end joint and connect the Radius attribute.  
-> ![visualize_radius](https://github.com/user-attachments/assets/0ae41f99-59a2-459b-8270-8d5fe6cee3e0)  
+```python
+# Add visualizer to all boneDynamicsNode
+from maya import cmds
+import bdn
+for bd_node in cmds.ls(type='boneDynamicsNode'):
+    bdn.create_visualizer(bd_node)
+```
+
+For details, see [Visualizer](./Visualizer).
+
+## Collider Connections
+
+Collider connections are managed as arrays, allowing multiple colliders to be used simultaneously. Ground Collision does not require any connections.
+
+In scripted workflows, `bdn.connect_colliders()` and `bdn.disconnect_colliders()` can be used to manage these connections. Supported inputs include dedicated collider transforms, mesh transforms, and compatible expcol collider nodes.
+
+```python
+from maya import cmds
+import bdn
+
+# Create dedicated collider nodes
+sphere_col, _ = bdn.create_sphere_collider()
+capsule_col, _ = bdn.create_capsule_collider()
+iplane_col, _ = bdn.create_infinite_plane_collider()
+
+# Create poly torus (This is just a Maya mesh)
+torus_mesh, _ = cmds.polyTorus()
+
+# Connect colliders to all boneDynamicsNode
+for bd_node in cmds.ls(type='boneDynamicsNode'):
+    bdn.connect_colliders(
+        bd_node,
+        [sphere_col, capsule_col, iplane_col, torus_mesh],
+        replace=True
+    )
+
+# Disconnect all boneDynamicsNode's colliders
+for bd_node in cmds.ls(type='boneDynamicsNode'):
+    bdn.disconnect_colliders(bd_node)
+```
+
+![collider_connections](https://github.com/user-attachments/assets/6389f624-2a75-4520-ba1c-18bf10d5fb70)
 
 
 ## Primitive Collisions
 
-Colliders can be created using [maya_expressionCollision (expcol)](https://github.com/akasaki1211/maya_expressionCollision).
+Primitive colliders can be created with the dedicated collider nodes included in `boneDynamicsNode.mll`:
+
+- `sphereColliderNode`
+- `capsuleColliderNode`
+- `infinitePlaneColliderNode`
+
+The recommended scripted setup is to create them through the `bdn` helper package:
+
+```python
+import bdn
+
+# sphere collider
+sphere_col, sphere_shape = bdn.create_sphere_collider(
+    radius=3
+)
+
+# capsule collider
+capsule_col, capsule_shape = bdn.create_capsule_collider(
+    height=10,
+    radius_a=1.5,
+    radius_b=2
+)
+
+# infinite plane collider
+iplane_col, iplane_shape = bdn.create_infinite_plane_collider()
+```
+
+![dedicated_collider](https://github.com/user-attachments/assets/57136d17-c063-4cb9-a94e-dea410761f2c)
+
+Colliders created with [maya_expressionCollision (expcol)](https://github.com/akasaki1211/maya_expressionCollision) are still supported as compatible inputs.
 
 ```python
 from expcol import collider
-collider.iplane()   # Infinite Plane
 collider.sphere()   # Sphere
 collider.capsule()  # Capsule
-collider.capsule2() # Capsule2
+collider.capsule2() # Capsule2 (Individually controllable radius)
+collider.iplane()   # Infinite Plane
 ```
 
-However, using this is not mandatory. For primitive collisions, only simple numerical values such as "position" and "radius" are required as input. No shape information is needed. In the following GIF, the position of locator1 is used as the center of the sphere, and the Distance from distanceDimension is used as the radius. Collision is detected as if a sphere exists at that location.  
-
-![collider_note](https://github.com/user-attachments/assets/8f3ef699-55b7-4997-ac46-ccbf79a16420)
+> For primitive collisions, only simple numerical values such as "matrix" and "radius" are required as input. **No shape information is needed.** In the following GIF, the position of locator1 is used as the center of the sphere, and the Distance from distanceDimension is used as the radius. Collision is detected as if a sphere exists at that location.
+> ![collider_note](https://github.com/user-attachments/assets/8f3ef699-55b7-4997-ac46-ccbf79a16420)
 
 ### Sphere
+
+Use `bdn.create_sphere_collider()` to create a dedicated sphere collider node, and connect it using `bdn.connect_colliders()`.
+
+```python
+import bdn
+sphere_col, _ = bdn.create_sphere_collider()
+bdn.connect_colliders('boneDynamicsNode1', [sphere_col], replace=False)
+```
+
+For manual or low-level setups, connect the following attributes:
 
 - `Sphere Col Matrix`: Connect the worldMatrix of the sphere collider (used to obtain position and scale).  
 - `Sphere Col Radius`: The radius of the sphere collider.  
 
-![sphere](https://github.com/user-attachments/assets/0d15e6ea-d417-4aac-bc52-c5ca6479b1b8)
+![sphere](https://github.com/user-attachments/assets/e5948eac-54cb-4896-bcce-31d81b9cd364)
 
 ### Capsule
 
-- `Capsule Col Matrix A`, `Capsule Col Matrix B`: Connect the worldMatrix of each end of the capsule collider (used to obtain position and scale).  
-- `Capsule Col Radius A`, `Capsule Col Radius B`: Connect the radius for each end of the capsule collider.  
+Use `bdn.create_capsule_collider()` to create a dedicated capsule collider node, and connect it using `bdn.connect_colliders()`. This connects through `capsuleColliderInput`.
+
+```python
+import bdn
+capsule_col, _ = bdn.create_capsule_collider()
+bdn.connect_colliders('boneDynamicsNode1', [capsule_col], replace=False)
+```
+
+- `Capsule Collider Matrix`: Connect the worldMatrix of the capsule collider transform.
+- `Capsule Collider Height`: The capsule height.
+- `Capsule Collider Radius A`, `Capsule Collider Radius B`: The radius at each end of the capsule.
+
+![capsule_input](https://github.com/user-attachments/assets/3b4c2365-e628-448a-a4b3-df701c0a7463)
+
+The legacy two-matrix capsule input is still supported for expcol-compatible:
+
+- `Capsule Col Matrix A`, `Capsule Col Matrix B`: Connect the worldMatrix of each end of the capsule collider (used to obtain position and scale).
+- `Capsule Col Radius A`, `Capsule Col Radius B`: Connect the radius for each end of the capsule collider.
 
 ![capsule](https://github.com/user-attachments/assets/3fd7dbd5-03fc-4fd2-b567-82414b2ad40f)
 
 ### Infinite Plane
 
+Use `bdn.create_infinite_plane_collider()` to create a dedicated infinite-plane collider node, and connect it using `bdn.connect_colliders()`.
+
+```python
+import bdn
+iplane_col, _ = bdn.create_infinite_plane_collider()
+bdn.connect_colliders('boneDynamicsNode1', [iplane_col], replace=False)
+```
+
 - `Infinite Plane Col Matrix`: Connect the worldMatrix of the infinite plane collider (used to transform the XZ plane).  
 
-![infinite_plane](https://github.com/user-attachments/assets/2c96a8ec-1863-4308-a204-bc82dad93bf0)  
+![infinite_plane](https://github.com/user-attachments/assets/28d91eba-b32b-4caf-ad0f-93a0a6aa483b)
 
 ## Mesh Collision _(*Experimental)_
 

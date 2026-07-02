@@ -1,6 +1,18 @@
 This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
 
 ---
+## v0.5.0 [bdn v0.1.0] (2026-07-02)
+- Features
+    - Added dedicated collider nodes: `sphereColliderNode`, `capsuleColliderNode`, and `infinitePlaneColliderNode`.
+    - Added the `boneDynamicsVisualizer` helper node for visualizing collision radius and angle limits in the viewport.
+    - Added `capsuleColliderInput`, a new capsule-collider input format that uses a single center matrix, height, and two radius values.
+    - Added an option to use the simulated bone section as a capsule shape.
+    - Added the `bdn` python helper package.
+- Others
+    - Added utilities such as `boneDynamicsUtils` and reorganized the overall C++ code structure.
+    - Added `nodeIds.h` to manage Maya Node IDs in one place.
+    - Added the Windows batch script `build_win.bat` for building the plug-ins together.
+
 ## v0.4.5 (2026-06-22)
 - Fix
     - Fixed Linux build errors and warnings.

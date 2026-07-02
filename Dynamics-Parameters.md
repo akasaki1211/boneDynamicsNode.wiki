@@ -94,6 +94,20 @@ This allows arbitrary external forces to be applied, such as wind. You can speci
 
 > $F_{add} = (AdditionalForce \cdot AdditionalForceScale) / Mass$  
 
+When using `bdn.create_dynamics_node()`, passing the node name that controls the direction to `additional_force_node` and the initial vector to be controlled to `additional_force_init_vec` will connect the nodes simultaneously with the creation of the `boneDynamicsNode`.
+
+```python
+import bdn
+bdn.create_dynamics_node(
+    "joint1",
+    "joint2",
+    additional_force_node="wind",       # Node name that controls the direction
+    additional_force_init_vec=(0,0,-1), # Initial direction
+)
+```
+
+![turbulence_wind_settings](https://github.com/user-attachments/assets/c7e80d28-9ae2-41f8-a73f-259a076e891d)  
+
 ### Turbulence
 
 Adds a randomly changing directional vector to external forces. Enabling **Enable Turbulence** adds a vector that changes direction randomly to the external force. The change accumulates starting from the Reset Time. Nodes with the same **Turbulence Seed** and **Reset Time** will generate identical turbulence vectors.  
@@ -108,8 +122,6 @@ Adds a randomly changing directional vector to external forces. Enabling **Enabl
 💡Turbulent wind effects can be achieved by combining **Additional Force** and **Turbulence**.  
 
 ![turbulence_wind](https://github.com/user-attachments/assets/b32098bf-b734-47e7-bb91-8991881b401a)  
-
-![turbulence_wind_settings](https://github.com/user-attachments/assets/c7e80d28-9ae2-41f8-a73f-259a076e891d)  
 
 ---
 

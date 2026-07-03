@@ -6,7 +6,7 @@ This page summarizes the updates listed on the [Releases page](https://github.co
     - Added dedicated collider nodes: `sphereColliderNode`, `capsuleColliderNode`, and `infinitePlaneColliderNode`.
     - Added the `boneDynamicsVisualizer` helper node for visualizing collision radius and angle limits in the viewport.
     - Added `capsuleColliderInput`, a new capsule-collider input format that uses a single center matrix, height, and two radius values.
-    - Added an option to use the simulated bone section as a capsule shape.
+    - Added an option to use the simulated bone section as a capsule shape. (*Experimental)
     - Added the `bdn` python helper package.
 - Others
     - Added utilities such as `boneDynamicsUtils` and reorganized the overall C++ code structure.

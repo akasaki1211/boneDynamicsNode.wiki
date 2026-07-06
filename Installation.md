@@ -21,7 +21,20 @@ After extracting the zip file:
      - `bdn`: Python helper package for creating dynamics nodes, collider nodes, and visualizers.
      - `AEboneDynamicsNodeTemplate.mel`: Custom Attribute Editor template.
 
-The `bdn` helper package loads `boneDynamicsNode.mll` automatically when needed.
+After installation, your Maya user folder should look like this:
+
+```
+C:\Users\<USERNAME>\Documents\maya
+├─<MAYAVERSION>
+│  └─plug-ins
+│     └─boneDynamicsNode.mll
+└─scripts
+   ├─bdn
+   └─AEboneDynamicsNodeTemplate.mel
+```
+
+The `bdn` helper package loads `boneDynamicsNode.mll` automatically when needed. If you are not using `bdn`, load `boneDynamicsNode.mll` manually using Maya's Plug-in Manager.
+
 
 Once the installation is complete, proceed to [Quick Start](./Quick-Start).
 

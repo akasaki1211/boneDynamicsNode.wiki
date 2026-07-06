@@ -2,28 +2,46 @@
 
 ---
 
-## Using Pre-built Plug-ins
+## Recommended Full Installation
 
-1. Download the appropriate `boneDynamicsNode.mll` for your Maya version from the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).
+Download the release zip from the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).
 
-2. Copy `boneDynamicsNode.mll` to:
+After extracting the zip file:
+
+1. Copy the `boneDynamicsNode.mll` file for your Maya version from the `plug-ins` folder to:
    ```
    C:\Users\<USERNAME>\Documents\maya\<MAYAVERSION>\plug-ins
    ```
 
-3. Copy `scripts` to:
+2. Copy the `scripts` folder to:
    ```
    C:\Users\<USERNAME>\Documents\maya
    ```
-   - This installs both the `bdn` Python helper package and `AEboneDynamicsNodeTemplate.mel`.
-   - The `bdn` helper package loads `boneDynamicsNode.mll` automatically when needed.
+   - This installs both:
+     - `bdn`: Python helper package for creating dynamics nodes, collider nodes, and visualizers.
+     - `AEboneDynamicsNodeTemplate.mel`: Custom Attribute Editor template.
 
-Once the installation is complete, proceed to [Quick Start](./Quick-Start)!
+The `bdn` helper package loads `boneDynamicsNode.mll` automatically when needed.
+
+Once the installation is complete, proceed to [Quick Start](./Quick-Start).
+
+## Minimal Runtime Installation
+
+If you only need to open and evaluate scenes that are already set up with boneDynamicsNode, you can install only the main `.mll` plug-in file.
+
+1. Copy the `boneDynamicsNode.mll` file for your Maya version to:
+   ```
+   C:\Users\<USERNAME>\Documents\maya\<MAYAVERSION>\plug-ins
+   ```
+
+2. Then load `boneDynamicsNode.mll` using Maya's Plug-in Manager.
+
+This minimal installation is enough for existing scenes that already contain boneDynamicsNode setups.
 
 > **Note:**
-> - The `bdn` helper package is used for setup, but it is not required for animation evaluation.
-> - `AEboneDynamicsNodeTemplate.mel` customizes the Attribute Editor layout. It does not affect node behavior.
-> ![aetemplate](https://github.com/user-attachments/assets/0cd165ea-d842-40c3-9967-10867048226e)
+> - The `bdn` helper package is used for setup, but it is not required for animation evaluation.  
+> - `AEboneDynamicsNodeTemplate.mel` customizes the Attribute Editor layout. It does not affect node behavior.  
+> ![aetemplate](https://github.com/user-attachments/assets/0cd165ea-d842-40c3-9967-10867048226e)  
 
 ## Building from Source
 

@@ -51,7 +51,7 @@ If you only need to open and evaluate scenes that are already set up with boneDy
 
 This minimal installation is enough for existing scenes that already contain boneDynamicsNode setups.
 
-> **Note:**
+> [!NOTE]
 > - The `bdn` helper package is used for setup, but it is not required for animation evaluation.  
 > - `AEboneDynamicsNodeTemplate.mel` customizes the Attribute Editor layout. It does not affect node behavior.  
 > ![aetemplate](https://github.com/user-attachments/assets/0cd165ea-d842-40c3-9967-10867048226e)  

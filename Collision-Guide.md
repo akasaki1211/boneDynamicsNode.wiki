@@ -104,6 +104,7 @@ collider.capsule2() # Capsule2 (Individually controllable radius)
 collider.iplane()   # Infinite Plane
 ```
 
+> [!TIP]
 > For primitive collisions, only simple numerical values such as "matrix" and "radius" are required as input. **No shape information is needed.** In the following GIF, the position of locator1 is used as the center of the sphere, and the Distance from distanceDimension is used as the radius. Collision is detected as if a sphere exists at that location.
 > ![collider_note](https://github.com/user-attachments/assets/8f3ef699-55b7-4997-ac46-ccbf79a16420)
 
@@ -170,7 +171,7 @@ Any mesh can be used as a collider. However, compared to other collider types, m
 - `Mesh Collider`: Connect the worldMesh of any mesh.  
 - `Mesh Col Cutoff`: Max distance for mesh collision detection.  
 
-> **Note**  
+> [!NOTE]
 > - This is an **experimental** feature and may be unstable.  
 > - All edges of the collision mesh should be set to **soft edges**.  
 > - Using a mesh with a large number of polygons will increase processing load.  

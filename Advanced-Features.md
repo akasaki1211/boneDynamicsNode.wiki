@@ -36,7 +36,7 @@ bdn.create_dynamics_node("joint1", "joint2", target_bone="joint1_target")
 
 ![rotation_offset_connections](https://github.com/user-attachments/assets/161588af-bd41-4f31-a29b-3bfe80ed3c95)
 
-> **Note**  
+> [!TIP]
 > - The twist component is not directly simulated and is applied instantly.  
 > - If Elasticity is set to 0, there will be no force returning the joint to the target pose, so this feature will have no effect.  
 
@@ -64,7 +64,8 @@ bdn.create_dynamics_node("joint1", "joint2", offset_node="offset")
 
 ![offset_matrix](https://github.com/user-attachments/assets/7b902030-e210-484f-abc9-dfc65c57c102)
 
-> 💡For example, if a character moves at high speed, dynamic objects may be pulled back strongly (lagging behind). By connecting the character root to the Offset Matrix, you can cancel out this high-speed movement.
+> [!TIP]
+> For example, if a character moves at high speed, dynamic objects may be pulled back strongly (lagging behind). By connecting the character root to the Offset Matrix, you can cancel out this high-speed movement.
 
 ## Per-Section Scaling
 
@@ -81,13 +82,15 @@ import bdn
 bdn.create_dynamics_node("joint1", "joint2", scalable=True)
 ```
 
-> ⚠️Non-uniform scaling is not recommended, as it may produce unexpected results. The end joint receives the inverse scale from its parent, and "Segment Scale Compensate" must be enabled. This is usually satisfied if the joint was created using standard procedures.
+> [!CAUTION]
+> Non-uniform scaling is not recommended, as it may produce unexpected results. The end joint receives the inverse scale from its parent, and "Segment Scale Compensate" must be enabled. This is usually satisfied if the joint was created using standard procedures.
 
 ![scale_connections](https://github.com/user-attachments/assets/2bb6a5ba-9471-45ec-a575-badac5a491f9)
 
 ![scale](https://github.com/user-attachments/assets/9d863ca2-c6f4-43f8-ad62-f86a217cab6c)
 
-> 💡If the target pose is controlled using a duplicate joint, it is convenient to connect the scale from the duplicate joint as well.
+> [!TIP]
+> If the target pose is controlled using a duplicate joint, it is convenient to connect the scale from the duplicate joint as well.
 > ![scale_from_target](https://github.com/user-attachments/assets/5454789c-83f4-4830-9510-3767eb2f01e8)  
 > When using `bdn.create_dynamics_node()`, pass `connect_target_scale=True` together with `target_bone` to connect scale from the target joint:
 > ```python

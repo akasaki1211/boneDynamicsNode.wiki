@@ -4,7 +4,8 @@ This section provides practical examples of integrating **boneDynamicsNode** int
 
 ## Example: Direct Integration into an FK Rig
 
-> ⚠️Caution: The video and attached scripts on this section were created with **boneDynamicsNode v0.2.0**. Some steps, node setup code, and scripts not reflect the latest version.
+> [!CAUTION]
+> The video and attached scripts on this section were created with **boneDynamicsNode v0.2.0**. Some steps, node setup code, and scripts not reflect the latest version.
 
 The following video demonstrates how to incorporate boneDynamicsNode into an existing FK rig. The process includes baking the simulation results onto FK controllers, enabling direct editing of keyframes after simulation.
 
@@ -96,7 +97,8 @@ cmds.setAttr(jnt + ".drawStyle", 2)
 cmds.delete(crv)
 ```
 
-> 💡**Note: Usage in Animation Process**  
+> [!NOTE]
+> **Usage in Animation Process**  
 > In the video, the group named `dynamics_grp` and the colliders are the nodes related to dynamics. After baking the simulation to keyframes, all of these nodes can be deleted to proceed with the animation process.  
 > In this case, the switching mechanism is unnecessary, and inserting a PairBlend node into the constraint is not required.  
 > ![use_in_animation_process](https://github.com/user-attachments/assets/c3ddd743-9b06-48e6-8d03-c2c7a0403451)

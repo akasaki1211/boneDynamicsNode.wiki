@@ -107,6 +107,31 @@ The attribute must exist on the dynamics node. Unsupported or failed attribute a
 > - Specifying `additional_force_node` creates or reuses a `vectorProduct` node to transform the initial force vector.
 > - Supplying `colliders` connects those colliders to the newly created dynamics node.
 
+### Getting the visualizer names
+
+`create_dynamics_node()` always returns only the `boneDynamicsNode` name. To get the visualizer transform and shape names, use one of these approaches:
+
+```python
+# Case 1: Create the visualizer afterward.
+node = bdn.create_dynamics_node(
+    'joint1',
+    'joint2',
+    create_visualizer=False
+)
+visualizer, visualizer_shape = bdn.create_visualizer(node)
+
+# Case 2: Create it with the dynamics node and look it up afterward.
+node = bdn.create_dynamics_node(
+    'joint1',
+    'joint2',
+    create_visualizer=True
+)
+visualizer, visualizer_shape = bdn.get_visualizer(node)
+```
+
+> [!NOTE]
+> `create_visualizer()` also returns the existing visualizer if one is already connected, but `get_visualizer()` makes the lookup intent explicit.
+
 ---
 
 ## `create_sphere_collider()`

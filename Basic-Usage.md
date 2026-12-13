@@ -24,7 +24,7 @@ for bone, end in zip(joints[:-1], joints[1:]):
 
 - `Enable` : Disables all calculations when turned off.  
 - `Reset Time` : Dynamics are disabled when the current frame is equal to or less than this value. This is the start frame of the simulation.  
-- `Fps` : Used to calculate delta time. Enter a value equal to the FPS of the scene. When using `bdn.create_dynamics_node()`, if `fps` is not specified, it is retrieved from the current scene's time units and set.
+- `Fps` : Used to calculate delta time. Set it to the FPS of the scene. When using `bdn.create_dynamics_node()`, if `fps` is not specified, it is retrieved from the current scene's time units and set. Changing the scene FPS later does not automatically update existing nodes.
 
 For detailed dynamics settings, refer to [Dynamics Parameters](./Dynamics-Parameters).
 
@@ -33,6 +33,7 @@ For detailed dynamics settings, refer to [Dynamics Parameters](./Dynamics-Parame
 Check the following settings to ensure correct results:  
 - Set "Playback Speed" to **Play Every Frame**.
 - **Disable** "Cached Playback".
+- Set `Fps` to the scene FPS, or pass `fps=` when creating the node with `bdn.create_dynamics_node()`.
 
 > [!TIP]
 > Starting from version 0.4.2, "Cached Playback" is automatically disabled by the node.  

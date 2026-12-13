@@ -20,11 +20,11 @@ When the current frame (=**Time**) is before this value, the simulation will not
 
 ### FPS
 
-Set the same value as the scene's FPS. This is used internally to calculate $\Delta t$, which is multiplied by velocity and force values.  
+Set this to the same FPS as Maya's scene time unit. It is used to calculate $\Delta t$, which controls velocity and force integration.
 
-However, since this is not performing accurate physics calculations, using a different value from the scene settings will not cause major issues. Additionally, as shown in the image below, the results from `30 / 30` and `60 / 60` will not be identical.  
+The result is not exact between all frame rates, but Damping and Stiffness use 30 FPS as a reference so that results change less when switching frame rates. For example, parameter presets created at 30 FPS keep their 30 FPS behavior as a baseline, while 60 FPS is evaluated with a smaller time step. 30 FPS remains the reference point for this correction.
 
-![fps_settings](https://github.com/user-attachments/assets/2a293be4-8dc2-49c8-a340-654b72ceb8fa)
+If you use `bdn.create_dynamics_node()`, `Fps` is initialized automatically from the current Maya time unit. Standard units such as Film (24 FPS), PAL (25 FPS), NTSC (30 FPS), PALF (50 FPS), and NTSCF (60 FPS) are recognized. Numeric FPS units are also supported. The value is not updated automatically if you change Maya's scene FPS later, so set `fps` again or update the node attribute when changing the scene time unit.
 
 ## Dynamics Parameters
 
@@ -36,7 +36,9 @@ Reduces velocity. This value determines how much to suppress the current "veloci
 
 "Gravity" and "Elastic Force" cannot be completely suppressed, so as long as other forces are applied, it will not stop completely even if it is set to 1.  
 
-> $v'= v \cdot (1.0 - Damping)$  
+The velocity damping factor is corrected by delta time. At 30 FPS, the formula is $v'=v\cdot(1.0-Damping)$; at another FPS, this parameter is evaluated using the 30 FPS reference.
+
+> $v'=v\cdot(1.0-Damping)^{30\cdot\Delta t}$  
 
 ![damping](https://github.com/user-attachments/assets/5ebee4c8-301d-4611-952b-c2a259311eca)
 
@@ -62,7 +64,9 @@ The type of elastic force calculation.
 
 This represents "resistance to movement". It scales the movement amount at each step by this value. Unlike Damping, this suppresses all influences including "Gravity" and "Elastic force". Range is 0 - 1. At 0 there is no effect, and at 1 all movement is completely canceled.  
 
-> $x^t= x^t + (x^{t-1} - x^t) \cdot Stiffness$  
+The stiffness factor is also corrected by delta time. At 30 FPS, Stiffness uses the same effect as before.
+
+> $x^t=x^t+(x^{t-1}-x^t)\cdot(1.0-Stiffness)^{30\cdot\Delta t}$  
 
 ![stiffness](https://github.com/user-attachments/assets/73e482bb-97b7-4206-a603-c99506359cfc)
 

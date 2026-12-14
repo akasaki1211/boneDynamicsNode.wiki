@@ -22,6 +22,9 @@ If you use the `bdn` helper package for setup, also install the repository `scri
 - Ensure that **Cached Playback** is disabled.  
 - Set "Playback Speed" to **Play Every Frame**.  
 
+### Q. Does the result change with the scene FPS?
+**A.** It can. `Fps` is used in delta-time calculations and must match the scene FPS. Since v0.6.0, Damping and Stiffness use 30 FPS as a reference and are corrected by delta time to reduce differences across frame rates. This does not make two simulations exactly identical at every FPS, because the simulation is evaluated frame by frame.
+
 ### Q. How can twist be applied?  
 **A.** To intentionally add twist, one of the following approaches must be used:  
 - Apply twist using the **Rotation Offset**.  

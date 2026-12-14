@@ -12,6 +12,10 @@
 
 ---
 
+- [Python Helper Reference](./Python-Helper-Reference)
+
+---
+
 - [Practical Examples](./Practical-Examples)
 - [FAQ & Troubleshooting](./FAQ-&-Troubleshooting)
 - [Change Log](./Change-Log)

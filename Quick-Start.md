@@ -20,6 +20,7 @@ Move the time slider to frame 1 or later, then test by moving the root joint.
 
 > [!IMPORTANT]
 > - Disable "Cached Playback" and set "Playback speed" to **Play every frame**.
+> - Set `Fps` on the created node to the Maya scene FPS. `bdn.create_dynamics_node()` initializes this automatically from the scene time unit.
 
 ---
 

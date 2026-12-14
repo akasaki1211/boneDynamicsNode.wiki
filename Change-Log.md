@@ -1,7 +1,23 @@
 This page summarizes the updates listed on the [Releases page](https://github.com/akasaki1211/boneDynamicsNode/releases).  
 
 ---
-## v0.5.0 [bdn v0.1.0] (2026-07-02)
+## boneDynamicsNode v0.6.0 / bdn v0.1.3 (2026-12-15)
+
+### boneDynamicsNode
+- Fix
+    - Fixed unstable capsule-segment collision calculations for degenerate or nearly parallel segments.
+    - Reduced FPS-dependent differences in Damping and Stiffness by applying delta-time correction with 30 FPS as the reference.
+
+### bdn
+- Features / Modified
+    - Added `get_visualizer()` to find the visualizer connected to a dynamics node.
+    - Changed to connect the 'expcol' capsules to height-based `capsuleColliderInput`.
+    - Disabled `inheritsTransform` on the visualizer transform when creating a visualizer.
+- Fix
+    - Fixed plugin loading to use the correct plugin name without a file extension.
+    - Fixed the creation of a duplicate `boneDynamicsNode` if one is already connected to the bone.
+
+## boneDynamicsNode v0.5.0 / bdn v0.1.0 (2026-07-02)
 - Features
     - Added dedicated collider nodes: `sphereColliderNode`, `capsuleColliderNode`, and `infinitePlaneColliderNode`.
     - Added the `boneDynamicsVisualizer` helper node for visualizing collision radius and angle limits in the viewport.
